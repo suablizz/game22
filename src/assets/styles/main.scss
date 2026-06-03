@@ -1,0 +1,220 @@
+/* main.css - Global SCSS Styles */
+
+// Variables
+$bg-primary: #0a0a0a;
+$bg-secondary: #111111;
+$border-color: #ff0000;
+$text-primary: #ffffff;
+$text-secondary: #ff6666;
+$button-bg: #ff0000;
+$input-bg: #1a0000;
+$focus-outline: #ff4444;
+
+// Mixins
+@mixin reset-box {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@mixin focus-styled {
+  outline: 2px solid $focus-outline;
+  outline-offset: 2px;
+}
+
+@mixin scrollbar-styled {
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $bg-primary;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 0, 0, 0.4);
+    border-radius: 4px;
+  }
+}
+
+// Global Reset
+*,
+*::before,
+*::after {
+  @include reset-box;
+}
+
+// HTML & Body
+html,
+body {
+  width: 100%;
+  min-height: 100vh;
+  background: $bg-primary;
+  color: $text-primary;
+  font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// App container
+#app {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+// Typography
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: bold;
+  line-height: 1.2;
+
+  &:not(:first-child) {
+    margin-top: 1em;
+  }
+}
+
+p {
+  line-height: 1.6;
+  margin: 0;
+
+  &:not(:first-child) {
+    margin-top: 1em;
+  }
+}
+
+// Buttons
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  transition: all 0.2s ease;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// Links
+a {
+  color: $text-secondary;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Inputs
+input,
+textarea,
+select {
+  background: $input-bg;
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  border-radius: 4px;
+  padding: 8px 12px;
+  color: $text-primary;
+  font-family: inherit;
+
+  &:focus {
+    @include focus-styled;
+  }
+
+  &::placeholder {
+    color: #888;
+  }
+}
+
+// Utility classes
+.body-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.text-red {
+  color: $border-color;
+}
+
+.bg-dark {
+  background: $bg-primary;
+}
+
+.scrollable {
+  overflow-y: auto;
+  @include scrollbar-styled;
+}
+
+// Grid system (nesting example)
+.grid {
+  display: grid;
+  gap: 20px;
+
+  &.grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  &.grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// Card component
+.card {
+  @include reset-box;
+  background: $bg-secondary;
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  border-radius: 8px;
+  padding: 20px;
+
+  &.card-accent {
+    border-color: $border-color;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.2);
+  }
+}
+
+// Container
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+// Animation keyframes
+@keyframes pulse-red {
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
